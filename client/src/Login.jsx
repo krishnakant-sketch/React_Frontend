@@ -10,7 +10,7 @@ function Login() {
 
   const login = async () => {
     try {
-      const res = await axios.post("http://localhost:4000/login", { email, password });
+      const res = await axios.post("https://node-backend-1-5jlx.onrender.com/login", { email, password });
       localStorage.setItem("token", res.data.token);
       navigate("/dashboard"); // redirect after login
     } catch (err) {
