@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useEffect } from "react";
 import "../CSS/Form.css";
 
 function Form() {
@@ -16,10 +15,10 @@ function Form() {
     const amount = parseInt(data.investmentAmount);
     const tenure = parseInt(data.tenure);
 
-    const intrest = 0.085;
-    if (data.plan === "Standard") intrest = 0.12;
-    if (data.plan === "Premium") intrest = 0.15;
-    const profit = amount * intrest * tenure;
+    let interest = 0.085;
+    if (data.plan === "Standard") interest = 0.12;
+    if (data.plan === "Premium") interest = 0.15;
+    const profit = amount * interest * tenure;
     const finalAmount = amount + profit;
     return { profit: profit.toFixed(2), finalAmount: finalAmount.toFixed(2) };
   };

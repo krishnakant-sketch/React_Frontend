@@ -1,29 +1,18 @@
 import React, { useEffect, useState } from "react";
-import axios, { formToJSON } from "axios";
+import axios from "axios";
 import {
-  BrowserRouter,
   Link,
-  Route,
-  Router,
-  Routes,
   useNavigate,
 } from "react-router-dom";
 import { jsPDF } from "jspdf";
 
-import Profile from "./Components/Profile";
-import About from "./Components/About";
-import Settings from "./Components/Settings";
 import Form from "./Components/Form";
 import "./CSS/Dashboard.css";
-import { io, Socket } from "socket.io-client";
-import { Outlet } from "react-router-dom";
 import Payment from "./Features/Payment";
-import TaskManager from "./Components/Taskmanager";
 
 function Dashboard() {
-  const [message, setMessage] = useState("");
   const navigate = useNavigate();
-  const [goldRate, setGoldRate] = useState(null);
+  const [goldRate] = useState(null);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -34,7 +23,6 @@ function Dashboard() {
         .get("http://localhost:4000/dashboard", {
           headers: { Authorization: `Bearer ${token}` },
         })
-        .then((res) => setMessage("Hello User"))
         .catch(() => {
           alert("Session expired");
           localStorage.removeItem("token");
