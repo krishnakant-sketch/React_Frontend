@@ -1,6 +1,5 @@
 import React from "react";
 import "../CSS/Profile.css";
-import axios from "axios";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import profile from "../../src/Assets/Profilepic.jpg";
@@ -9,7 +8,6 @@ import profile from "../../src/Assets/Profilepic.jpg";
 
 
 function Profile() {
-  const [image, setImage] = React.useState(null);
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
 
@@ -21,14 +19,6 @@ function Profile() {
       setEmail(parsedData.email);
     }
   }, [data]);
-  const token = localStorage.getItem("token");
-  useEffect(() => {
-    axios
-      .get("http://localhost:4000/profile", { headers: { Authorization: `Bearer ${token}` } })
-      .then((res) => {
-        setImage(res.data.profileImage);
-      });
-  }, [token]);
   // const handleImageUpload = (event) => {
   //   const file = event.target.files[0];
   //   if (file) {

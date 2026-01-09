@@ -3,8 +3,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Navigate,
-  BrowserRouter,
 } from "react-router-dom";
 import Login from "./Login";
 import Dashboard from "./Dashboard";
@@ -14,11 +12,6 @@ import Profile from "./Components/Profile";
 import About from "./Components/About";
 import Settings from "./Components/Settings";
 import "./App.css";
-
-const PrivateRoute = ({ children }) => {
-  const token = localStorage.getItem("token");
-  return token ? children : <Navigate to="/" />;
-};
 
 function App() {
   return (
